@@ -2,36 +2,31 @@
   "name": "hargreaves-art",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "dependencies": {
-    "@testing-library/jest-dom": "^4.2.4",
-    "@testing-library/react": "^9.3.2",
-    "@testing-library/user-event": "^7.1.2",
-    "node-sass": "^4.14.1",
-    "react": "^16.13.1",
-    "react-animated-burgers": "^1.2.7",
-    "react-bootstrap": "^1.0.1",
-    "react-breakpoints": "^3.0.3",
-    "react-cart-components": "^2.1.0",
-    "react-dom": "^16.13.1",
+    "prop-types": "^15.8.1",
+    "react": "^16.14.0",
+    "react-bootstrap": "^1.6.8",
+    "react-dom": "^16.14.0",
     "react-hamburger-menu": "^1.2.1",
     "react-hook-form": "^5.7.2",
-    "react-redux": "^7.2.0",
-    "react-router-dom": "^5.2.0",
-    "react-scripts": "3.4.1",
-    "react-transition-group-v2": "^4.3.0",
-    "redux": "^4.0.5",
-    "redux-thunk": "^2.3.0",
-    "styled-components": "^5.1.0",
-    "yup": "^0.28.5"
+    "react-paypal-express-checkout": "^1.0.5",
+    "react-redux": "^7.2.9",
+    "react-router-dom": "^5.3.4",
+    "redux": "^4.2.1",
+    "redux-thunk": "^2.4.2",
+    "yup": "^0.32.11"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "prettier": "^2.8.8",
+    "sass": "^1.109.0",
+    "vite": "^8.4.2"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": "react-app"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "browserslist": {
     "production": [
@@ -44,9 +39,5 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "devDependencies": {
-    "prettier": "^2.0.5",
-    "redux-devtools": "^3.5.0"
   }
 }

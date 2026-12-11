@@ -1,33 +1,29 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# HeArt by Hargreaves
 
-### `npm start`
+Product gallery and shop for visual artist Thomas Hargreaves. React front end,
+Redux store, static build. Archived project, kept buildable.
 
-Runs the app in the development mode. Open http://localhost:3000 to view it in the browser.
+## Commands
 
-The page will reload if you make edits. You will also see any lint errors in the console.
+```sh
+npm install
+npm run dev      # dev server on http://localhost:3000
+npm run build    # static output in dist/
+npm run preview  # serve the built output
+```
 
-### `npm test`
+The dev server listens on 3000 because `src/store/actions/ProductActions.js`
+falls back to fetching `http://localhost:3000/products` (a local json-server),
+then to `public/db.json`.
 
-Launches the test runner in the interactive watch mode. See the section about running tests for more information.
+## Notes
 
-### `npm run build`
-
-Builds the app for production to the build folder. It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes. If necessary, classnames and function names can be enabled for profiling purposes. See the production build section for more information.
-
-Your app is ready to be deployed! See the section about deployment for more information about deploying your application to popular hosting providers.
-
-### `npm run eject`
-
-Note: this is a one-way operation. Once you eject, you can’t go back!
-
-If you aren’t satisfied with the build tool and configuration choices, you can eject at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc.) into your project as dependencies in package.json. Technically, the distinction between dependencies and development dependencies is pretty arbitrary for front-end apps that produce static bundles.
-
-In addition, it used to cause problems with some hosting platforms that didn't install development dependencies (and thus weren't able to build the project on the server or test it right before deployment). You are free to rearrange your dependencies in package.json as you see fit.
-
-All of the commands except eject will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use eject. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+- Built with Vite. Migrated from Create React App 3.4.1 in December 2026; that
+  toolchain accounted for 204 open Dependabot alerts and could no longer install
+  (`react-cart-components` was unpublished from npm) or build (`node-sass` 4 does
+  not support current Node).
+- React stays on 16 so no component code needed rewriting.
+- `react-paypal-express-checkout` declares a React 15 peer range and is
+  unmaintained. `.npmrc` sets `legacy-peer-deps=true` so installs succeed; it
+  works at runtime because it only uses prop-types.
+- The PayPal sandbox client ID reads `VITE_PAYPAL_APP_ID` from `.env`.
